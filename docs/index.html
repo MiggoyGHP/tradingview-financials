@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradingView Financial Scraper + Sector Comparator</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.25rem;
+    }
+    .badge-blue { background: #1f6feb33; color: var(--accent); border: 1px solid #1f6feb66; }
+    .badge-green { background: #3fb95033; color: var(--green); border: 1px solid #3fb95066; }
+    .badge-orange { background: #d2992233; color: var(--orange); border: 1px solid #d2992266; }
+    .badge-purple { background: #a371f733; color: #a371f7; border: 1px solid #a371f766; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+    p, li { color: var(--text-muted); }
+    ul { padding-left: 1.5rem; }
+    li { margin-bottom: 0.3rem; }
+    code {
+      background: var(--surface);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: var(--green);
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      margin: 0.75rem 0;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+    }
+    .cmd { color: var(--accent); }
+    .comment { color: var(--text-muted); font-style: italic; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface); color: var(--text); font-weight: 600; }
+    td { color: var(--text-muted); }
+    tr:hover td { background: var(--surface); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .feature-card h3 { margin-top: 0; font-size: 1rem; }
+    .feature-card p { font-size: 0.9rem; }
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+    .repo-link:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 TradingView Financial Scraper</h1>
+      <p>Sector Comparator — Scrape financial statements, compare peers, identify opportunities</p>
+      <div style="margin-top: 1rem;">
+        <span class="badge badge-blue">Node.js</span>
+        <span class="badge badge-green">CLI Tool</span>
+        <span class="badge badge-orange">Sector Analysis</span>
+        <span class="badge badge-purple">13 ETFs</span>
+      </div>
+      <a href="https://github.com/MiggoyGHP/tradingview-financials" class="repo-link">
+        <svg height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        View on GitHub
+      </a>
+    </header>
+
+    <section>
+      <h2>🚀 Features</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>📋 7 Financial Statements</h3>
+          <p>Income Statement, Balance Sheet, Cash Flow, Statistics, Dividends, Earnings, Revenue Breakdown</p>
+        </div>
+        <div class="feature-card">
+          <h3>🏢 ETF Holdings Resolution</h3>
+          <p>Automatically resolve ETF constituents from TradingView's holdings pages</p>
+        </div>
+        <div class="feature-card">
+          <h3>📊 Sector Comparison Engine</h3>
+          <p>Extract 12 key metrics, rank companies, generate comparison tables</p>
+        </div>
+        <div class="feature-card">
+          <h3>📈 CSV Export</h3>
+          <p>Ready for slides/Excel analysis with 14 columns of financial data</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📁 Project Structure</h2>
+      <pre><code>tradingview-financials/
+├── config/
+│   └── sectors.json              <span class="comment"># 13 pre-configured sector ETFs</span>
+├── src/
+│   ├── index.js                  <span class="comment"># Main CLI entry point</span>
+│   ├── scraper.js                <span class="comment"># Core scraping orchestrator</span>
+│   ├── etf-resolver.js           <span class="comment"># Resolve ETF holdings</span>
+│   ├── comparator.js             <span class="comment"># Sector ranking & comparison</span>
+│   ├── scripts/                  <span class="comment"># 7 dev-browser scripts</span>
+│   └── exporters/                <span class="comment"># CSV & JSON export</span>
+├── output/
+│   ├── raw/                      <span class="comment"># Per-ticker raw data</span>
+│   └── comparisons/              <span class="comment"># Comparison reports</span>
+└── tickers.txt                   <span class="comment"># Sample ticker list</span></code></pre>
+    </section>
+
+    <section>
+      <h2>💻 CLI Usage</h2>
+      <pre><code><span class="comment"># Scrape financials for ticker(s)</span>
+<span class="cmd">node src/index.js scrape</span> AAPL
+<span class="cmd">node src/index.js scrape</span> MSFT CRM ADBE ORCL WDAY
+
+<span class="comment"># Scrape from a text file</span>
+<span class="cmd">node src/index.js scrape --file</span> tickers.txt
+
+<span class="comment"># Resolve ETF holdings</span>
+<span class="cmd">node src/index.js etf</span> IGV
+
+<span class="comment"># Compare all scraped tickers → CSV</span>
+<span class="cmd">node src/index.js compare</span>
+
+<span class="comment"># Full pipeline</span>
+<span class="cmd">node src/index.js pipeline</span> IGV
+
+<span class="comment"># List available ETFs / scraped tickers</span>
+<span class="cmd">node src/index.js list-etfs</span>
+<span class="cmd">node src/index.js list-tickers</span></code></pre>
+    </section>
+
+    <section>
+      <h2>📊 Comparison Output</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Revenue (TTM)</td><td>Trailing twelve months revenue</td></tr>
+            <tr><td>Rev Growth %</td><td>Year-over-year revenue growth</td></tr>
+            <tr><td>Gross Margin</td><td>Gross Profit / Revenue</td></tr>
+            <tr><td>Operating Margin</td><td>Operating Income / Revenue</td></tr>
+            <tr><td>Net Margin</td><td>Net Income / Revenue</td></tr>
+            <tr><td>Net Income (TTM)</td><td>Trailing twelve months net income</td></tr>
+            <tr><td>NI Growth %</td><td>Year-over-year net income growth</td></tr>
+            <tr><td>Free Cash Flow</td><td>Operating CF - CapEx</td></tr>
+            <tr><td>FCF Growth %</td><td>Year-over-year FCF growth</td></tr>
+            <tr><td>EBITDA</td><td>Earnings before interest, taxes, depreciation</td></tr>
+            <tr><td>P/E</td><td>Price-to-Earnings ratio</td></tr>
+            <tr><td>Market Cap</td><td>Market capitalization</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🏢 Pre-Configured ETFs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ticker</th><th>Name</th><th>Sector</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IGV</td><td>iShares Expanded Tech-Software Sector ETF</td><td>Software</td></tr>
+            <tr><td>XLK</td><td>Technology Select Sector SPDR Fund</td><td>Technology</td></tr>
+            <tr><td>QQQ</td><td>Invesco QQQ Trust (Nasdaq-100)</td><td>Broad Market</td></tr>
+            <tr><td>SMH</td><td>VanEck Semiconductor ETF</td><td>Semiconductors</td></tr>
+            <tr><td>XLF</td><td>Financial Select Sector SPDR Fund</td><td>Financials</td></tr>
+            <tr><td>XLV</td><td>Health Care Select Sector SPDR Fund</td><td>Healthcare</td></tr>
+            <tr><td>XLI</td><td>Industrial Select Sector SPDR Fund</td><td>Industrials</td></tr>
+            <tr><td>XLY</td><td>Consumer Discretionary Select Sector SPDR Fund</td><td>Consumer Disc.</td></tr>
+            <tr><td>XLP</td><td>Consumer Staples Select Sector SPDR Fund</td><td>Consumer Staples</td></tr>
+            <tr><td>XLE</td><td>Energy Select Sector SPDR Fund</td><td>Energy</td></tr>
+            <tr><td>XLU</td><td>Utilities Select Sector SPDR Fund</td><td>Utilities</td></tr>
+            <tr><td>XLRE</td><td>Real Estate Select Sector SPDR Fund</td><td>Real Estate</td></tr>
+            <tr><td>XLC</td><td>Communication Services Select Sector SPDR Fund</td><td>Comm. Services</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔧 Workflow</h2>
+      <ol>
+        <li><strong>Resolve ETF holdings</strong> — <code>node src/index.js etf IGV</code> shows the holdings URL and firecrawl-instruct prompt</li>
+        <li><strong>Scrape financials</strong> — <code>node src/index.js scrape MSFT CRM ADBE</code> creates scrape manifests with URLs and prompts</li>
+        <li><strong>Compare & Export</strong> — <code>node src/index.js compare</code> generates comparison table + CSV/JSON exports</li>
+      </ol>
+      <p>The comparator identifies <span style="color: var(--green);">🚀 growth leaders</span>, <span style="color: var(--accent);">💰 value plays</span>, and <span style="color: var(--orange);">⚠️ margin pressure</span> companies automatically.</p>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://github.com/MiggoyGHP/tradingview-financials">GitHub Repository</a> &middot;
+        Built with Node.js &middot; Data from TradingView
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
