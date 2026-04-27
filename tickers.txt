@@ -1,0 +1,12 @@
+# Sample ticker list for IGV (iShares Expanded Tech-Software Sector ETF)
+# Top holdings by weight
+MSFT
+CRM
+ADBE
+ORCL
+WDAY
+NOW
+INTU
+SAP
+ADP
+FI

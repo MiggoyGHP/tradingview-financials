@@ -1,0 +1,14 @@
+{
+  "name": "tradingview-financials",
+  "version": "1.0.0",
+  "description": "Scrape financial statements from TradingView and compare sector peers",
+  "main": "src/index.js",
+  "scripts": {
+    "scrape": "node src/index.js scrape",
+    "etf": "node src/index.js etf",
+    "compare": "node src/index.js compare",
+    "pipeline": "node src/index.js pipeline"
+  },
+  "keywords": ["tradingview", "financials", "scraper", "etf", "sector-analysis"],
+  "license": "MIT"
+}

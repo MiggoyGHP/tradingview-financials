@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Output data (raw scraped data and comparisons)
+output/raw/
+output/comparisons/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

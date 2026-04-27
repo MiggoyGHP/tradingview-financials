@@ -1,0 +1,82 @@
+{
+  "etfs": {
+    "IGV": {
+      "name": "iShares Expanded Tech-Software Sector ETF",
+      "symbol": "NYSEARCA:IGV",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-IGV/holdings/",
+      "sector": "Software"
+    },
+    "XLK": {
+      "name": "Technology Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLK",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLK/holdings/",
+      "sector": "Technology"
+    },
+    "QQQ": {
+      "name": "Invesco QQQ Trust (Nasdaq-100)",
+      "symbol": "NASDAQ:QQQ",
+      "url": "https://www.tradingview.com/symbols/NASDAQ-QQQ/holdings/",
+      "sector": "Broad Market"
+    },
+    "SMH": {
+      "name": "VanEck Semiconductor ETF",
+      "symbol": "NASDAQ:SMH",
+      "url": "https://www.tradingview.com/symbols/NASDAQ-SMH/holdings/",
+      "sector": "Semiconductors"
+    },
+    "XLF": {
+      "name": "Financial Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLF",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLF/holdings/",
+      "sector": "Financials"
+    },
+    "XLV": {
+      "name": "Health Care Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLV",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLV/holdings/",
+      "sector": "Healthcare"
+    },
+    "XLI": {
+      "name": "Industrial Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLI",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLI/holdings/",
+      "sector": "Industrials"
+    },
+    "XLY": {
+      "name": "Consumer Discretionary Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLY",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLY/holdings/",
+      "sector": "Consumer Discretionary"
+    },
+    "XLP": {
+      "name": "Consumer Staples Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLP",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLP/holdings/",
+      "sector": "Consumer Staples"
+    },
+    "XLE": {
+      "name": "Energy Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLE",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLE/holdings/",
+      "sector": "Energy"
+    },
+    "XLU": {
+      "name": "Utilities Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLU",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLU/holdings/",
+      "sector": "Utilities"
+    },
+    "XLRE": {
+      "name": "Real Estate Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLRE",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLRE/holdings/",
+      "sector": "Real Estate"
+    },
+    "XLC": {
+      "name": "Communication Services Select Sector SPDR Fund",
+      "symbol": "NYSEARCA:XLC",
+      "url": "https://www.tradingview.com/symbols/NYSEARCA-XLC/holdings/",
+      "sector": "Communication Services"
+    }
+  }
+}
